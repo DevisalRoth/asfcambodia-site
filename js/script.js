@@ -49,27 +49,34 @@
   var revealEls = document.querySelectorAll(".reveal");
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (revealEls.length) {
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  if (revealEls.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-reveal");
+
+    var revealNow = function () {
       revealEls.forEach(function (el) {
         el.classList.add("reveal-visible");
       });
-    } else {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("reveal-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-      );
-      revealEls.forEach(function (el) {
-        observer.observe(el);
-      });
-    }
+    };
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    // Safety net: never leave content permanently invisible if the
+    // observer doesn't fire for some elements (seen intermittently on
+    // iOS Safari).
+    setTimeout(revealNow, 2500);
   }
 
   // ---------- Contact form ----------
