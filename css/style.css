@@ -363,8 +363,88 @@ body.nav-open {
   pointer-events: none;
 }
 
+/* ---------- Hero decorative background (route + drifting freight icons) ---------- */
+.hero-decor,
+.page-hero-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-decor .decor-route,
+.page-hero-decor .decor-route {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 6 12;
+  animation: decor-flow 22s linear infinite;
+}
+
+@keyframes decor-flow {
+  to {
+    stroke-dashoffset: -540;
+  }
+}
+
+.hero-decor .decor-icon {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.16);
+  animation: decor-float 10s ease-in-out infinite;
+}
+
+.hero-decor .decor-icon svg {
+  display: block;
+}
+
+.decor-icon.decor-plane {
+  top: 14%;
+  right: 8%;
+  width: 64px;
+  height: 64px;
+  animation-duration: 11s;
+}
+
+.decor-icon.decor-ship {
+  bottom: 10%;
+  left: 6%;
+  width: 76px;
+  height: 76px;
+  animation-duration: 13s;
+  animation-delay: -4s;
+}
+
+.decor-icon.decor-box {
+  top: 55%;
+  right: 20%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 8s;
+  animation-delay: -2s;
+}
+
+.decor-icon.decor-box-2 {
+  top: 20%;
+  left: 30%;
+  width: 30px;
+  height: 30px;
+  animation-duration: 9s;
+  animation-delay: -6s;
+}
+
+@keyframes decor-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
 .hero-inner {
   position: relative;
+  z-index: 1;
   padding: 64px 0 56px;
   display: grid;
   gap: 28px;
@@ -556,7 +636,7 @@ body.nav-open {
 .trust-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 32px 20px;
   text-align: center;
 }
 
@@ -564,6 +644,7 @@ body.nav-open {
   display: block;
   font-size: 1.6rem;
   color: var(--color-primary);
+  margin-bottom: 6px;
 }
 
 .trust-strip .trust-item span {
@@ -573,9 +654,16 @@ body.nav-open {
 
 /* ---------- Page hero (interior pages) ---------- */
 .page-hero {
+  position: relative;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
   color: var(--color-white);
   padding: 48px 0;
+  overflow: hidden;
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .page-hero .eyebrow {
@@ -881,7 +969,17 @@ body.nav-open {
 }
 
 .site-footer ul li {
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+}
+
+.site-footer ul li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
 }
 
 .site-footer a:hover {
