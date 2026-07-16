@@ -396,6 +396,8 @@ body.nav-open {
 
 .hero-decor .decor-icon svg {
   display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .decor-icon.decor-plane {
@@ -445,7 +447,7 @@ body.nav-open {
 .hero-inner {
   position: relative;
   z-index: 1;
-  padding: 64px 0 56px;
+  padding-block: 64px 56px;
   display: grid;
   gap: 28px;
 }
@@ -1070,7 +1072,7 @@ html.js-reveal .reveal.reveal-visible {
   .hero-inner {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    padding: 88px 0 80px;
+    padding-block: 88px 80px;
   }
 
   .about-grid {
@@ -1134,7 +1136,7 @@ html.js-reveal .reveal.reveal-visible {
   }
 
   .hero-inner {
-    padding: 44px 0 40px;
+    padding-block: 44px 40px;
   }
 
   .hero-actions .btn,
