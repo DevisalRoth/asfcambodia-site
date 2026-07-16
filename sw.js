@@ -1,8 +1,9 @@
 // Air Sea Freight (Cambodia) Co., Ltd. — service worker
-// App-shell caching: cache core pages/assets on install, serve cache-first
-// for the shell, network-first (falling back to cache) for navigations.
+// App-shell caching: cache core pages/assets on install, serve
+// stale-while-revalidate for the shell, network-first (falling back to
+// cache) for navigations.
 
-const CACHE_VERSION = "asf-cache-v1";
+const CACHE_VERSION = "asf-cache-v2";
 
 const APP_SHELL = [
   "/index.html",
@@ -59,17 +60,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: cache-first, populate cache on a miss.
+  // Static assets: stale-while-revalidate — serve from cache immediately,
+  // but refetch in the background so the cache self-heals on the next visit.
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      });
-    })
+    caches.open(CACHE_VERSION).then((cache) =>
+      cache.match(request).then((cached) => {
+        const refresh = fetch(request).then((response) => {
+          if (response.ok) cache.put(request, response.clone());
+          return response;
+        });
+        return cached || refresh;
+      })
+    )
   );
 });
