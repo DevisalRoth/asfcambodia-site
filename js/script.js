@@ -79,6 +79,115 @@
     setTimeout(revealNow, 2500);
   }
 
+  // ---------- Scrollspy nav ----------
+  var scrollspyNav = document.querySelector(".scrollspy-nav");
+
+  if (scrollspyNav && "IntersectionObserver" in window) {
+    var spyLinks = Array.prototype.slice.call(scrollspyNav.querySelectorAll(".scrollspy-link"));
+    var indicator = scrollspyNav.querySelector(".scrollspy-indicator");
+    var spySections = spyLinks
+      .map(function (link) {
+        var id = link.getAttribute("href").slice(1);
+        return document.getElementById(id);
+      })
+      .filter(Boolean);
+
+    var setActiveLink = function (id) {
+      spyLinks.forEach(function (link) {
+        var isActive = link.getAttribute("href") === "#" + id;
+        link.toggleAttribute("aria-current", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "true");
+          if (indicator) {
+            indicator.style.width = link.offsetWidth + "px";
+            indicator.style.transform = "translateX(" + link.offsetLeft + "px)";
+            scrollspyNav.classList.add("is-ready");
+          }
+          // Keep the active tab in view on the mobile horizontal strip.
+          link.scrollIntoView({ block: "nearest", inline: "nearest", behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+      });
+    };
+
+    if (spySections.length) {
+      var spyObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveLink(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+      );
+      spySections.forEach(function (section) {
+        spyObserver.observe(section);
+      });
+
+      // Initialise the indicator against whichever tab is active on load.
+      window.addEventListener("load", function () {
+        var current = scrollspyNav.querySelector('.scrollspy-link[aria-current="true"]') || spyLinks[0];
+        if (current) {
+          setActiveLink(current.getAttribute("href").slice(1));
+        }
+      });
+      window.addEventListener("resize", function () {
+        var current = scrollspyNav.querySelector('.scrollspy-link[aria-current="true"]');
+        if (current) {
+          setActiveLink(current.getAttribute("href").slice(1));
+        }
+      });
+    }
+  }
+
+  // ---------- Animated stat counters ----------
+  var counters = document.querySelectorAll(".counter");
+
+  if (counters.length) {
+    var animateCounter = function (el) {
+      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+      var suffix = el.getAttribute("data-suffix") || "";
+
+      if (prefersReducedMotion) {
+        el.textContent = target + suffix;
+        return;
+      }
+
+      var duration = 1200;
+      var start = null;
+
+      var step = function (timestamp) {
+        if (start === null) start = timestamp;
+        var progress = Math.min((timestamp - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    if ("IntersectionObserver" in window) {
+      var counterObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach(function (el) {
+        counterObserver.observe(el);
+      });
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }
+
   // ---------- Contact form ----------
   // NOTE: no backend/email service was specified for this site, so this
   // performs client-side validation only and shows a status message.

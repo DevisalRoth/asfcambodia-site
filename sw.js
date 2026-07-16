@@ -3,7 +3,7 @@
 // stale-while-revalidate for the shell, network-first (falling back to
 // cache) for navigations.
 
-const CACHE_VERSION = "asf-cache-v2";
+const CACHE_VERSION = "asf-cache-v3";
 
 const APP_SHELL = [
   "/index.html",

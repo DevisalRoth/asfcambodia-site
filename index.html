@@ -41,6 +41,16 @@
   </div>
 </header>
 
+<nav class="scrollspy-nav" aria-label="Section navigation">
+  <div class="container scrollspy-track">
+    <a href="#how-we-move" class="scrollspy-link">How We Move Cargo</a>
+    <a href="#core-services" class="scrollspy-link">Services</a>
+    <a href="#why-us" class="scrollspy-link">Why Us</a>
+    <a href="#get-started" class="scrollspy-link">Get Started</a>
+    <span class="scrollspy-indicator" aria-hidden="true"></span>
+  </div>
+</nav>
+
 <main id="main">
 
   <section class="hero">
@@ -99,7 +109,137 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="how-we-move">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2>How We Move Your Cargo</h2>
+        <p>Four ways we get your shipment from origin to destination — matched to the right mode for your route, timeline, and budget.</p>
+      </div>
+      <div class="grid grid-4 vehicle-grid">
+
+        <article class="vehicle-card reveal" data-vehicle="truck">
+          <div class="vehicle-stage" aria-hidden="true">
+            <div class="vehicle-3d">
+              <svg class="v-layer v-layer-shadow" viewBox="0 0 240 160"><ellipse cx="120" cy="146" rx="95" ry="9"/></svg>
+              <svg class="v-layer v-layer-back" viewBox="0 0 240 160">
+                <rect class="v-body" x="28" y="42" width="140" height="78" rx="8"/>
+                <rect class="v-shade" x="28" y="42" width="140" height="16" rx="8"/>
+              </svg>
+              <svg class="v-layer v-layer-front" viewBox="0 0 240 160">
+                <path class="v-body" d="M168 66 h34 a10 10 0 0 1 10 10 v34 h-44 z"/>
+                <circle class="v-wheel" cx="75" cy="122" r="17"/>
+                <circle class="v-wheel" cx="182" cy="122" r="17"/>
+              </svg>
+              <svg class="v-layer v-layer-highlight" viewBox="0 0 240 160">
+                <rect class="v-accent" x="28" y="98" width="140" height="10"/>
+                <path class="v-glass" d="M176 74 h20 a4 4 0 0 1 4 4 v14 h-24 z"/>
+                <circle class="v-hub" cx="75" cy="122" r="6"/>
+                <circle class="v-hub" cx="182" cy="122" r="6"/>
+                <circle class="v-light" cx="209" cy="88" r="3"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Inland Logistics</h3>
+          <p>Truck-based pickup, delivery, and bonded inland transport across Cambodia.</p>
+          <a class="card-link" href="/services.html#inland-logistics">Inland &amp; multimodal
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+        <article class="vehicle-card reveal" data-vehicle="plane">
+          <div class="vehicle-stage" aria-hidden="true">
+            <div class="vehicle-3d">
+              <svg class="v-layer v-layer-shadow" viewBox="0 0 240 160"><ellipse cx="120" cy="140" rx="80" ry="8"/></svg>
+              <svg class="v-layer v-layer-back" viewBox="0 0 240 160">
+                <ellipse class="v-body" cx="118" cy="85" rx="95" ry="20"/>
+                <path class="v-shade" d="M35 85 L15 45 L58 72 Z"/>
+              </svg>
+              <svg class="v-layer v-layer-front" viewBox="0 0 240 160">
+                <path class="v-body" d="M70 88 L38 132 L102 100 Z"/>
+                <path class="v-body" d="M142 78 L178 54 L150 92 Z"/>
+                <ellipse class="v-body" cx="205" cy="85" rx="18" ry="16"/>
+              </svg>
+              <svg class="v-layer v-layer-highlight" viewBox="0 0 240 160">
+                <rect class="v-accent" x="40" y="90" width="150" height="6"/>
+                <path class="v-accent" d="M38 47 L58 72 L44 74 Z"/>
+                <ellipse class="v-glass" cx="188" cy="80" rx="7" ry="5"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Air Freight</h3>
+          <p>Fast, time-sensitive air freight for high-value or urgent cargo.</p>
+          <a class="card-link" href="/services.html#air-freight">Air freight services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+        <article class="vehicle-card reveal" data-vehicle="ship">
+          <div class="vehicle-stage" aria-hidden="true">
+            <div class="vehicle-3d">
+              <svg class="v-layer v-layer-shadow" viewBox="0 0 240 160"><ellipse cx="120" cy="140" rx="98" ry="9"/></svg>
+              <svg class="v-layer v-layer-back" viewBox="0 0 240 160">
+                <path class="v-body" d="M30 100 L45 128 L195 128 L210 100 Z"/>
+                <rect class="v-shade" x="30" y="94" width="180" height="8"/>
+              </svg>
+              <svg class="v-layer v-layer-front" viewBox="0 0 240 160">
+                <rect class="v-body" x="52" y="66" width="26" height="28"/>
+                <rect class="v-accent" x="82" y="66" width="26" height="28"/>
+                <rect class="v-body" x="112" y="66" width="26" height="28"/>
+                <rect class="v-accent" x="142" y="66" width="26" height="28"/>
+                <rect class="v-shade" x="166" y="46" width="30" height="34" rx="3"/>
+              </svg>
+              <svg class="v-layer v-layer-highlight" viewBox="0 0 240 160">
+                <rect class="v-accent" x="176" y="30" width="10" height="18"/>
+                <circle class="v-glass" cx="176" cy="58" r="3.5"/>
+                <circle class="v-glass" cx="188" cy="58" r="3.5"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Sea Freight</h3>
+          <p>NVOCC ocean freight forwarding for full and part container loads.</p>
+          <a class="card-link" href="/services.html#sea-freight">Sea freight services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+        <article class="vehicle-card reveal" data-vehicle="container">
+          <div class="vehicle-stage" aria-hidden="true">
+            <div class="vehicle-3d">
+              <svg class="v-layer v-layer-shadow" viewBox="0 0 240 160"><ellipse cx="100" cy="142" rx="85" ry="9"/></svg>
+              <svg class="v-layer v-layer-back" viewBox="0 0 240 160">
+                <path class="v-shade" d="M50 50 L190 50 L172 70 L32 70 Z"/>
+              </svg>
+              <svg class="v-layer v-layer-front" viewBox="0 0 240 160">
+                <rect class="v-body" x="32" y="70" width="140" height="60" rx="4"/>
+                <line class="v-corrugation" x1="52" y1="70" x2="52" y2="130"/>
+                <line class="v-corrugation" x1="72" y1="70" x2="72" y2="130"/>
+                <line class="v-corrugation" x1="92" y1="70" x2="92" y2="130"/>
+                <line class="v-corrugation" x1="112" y1="70" x2="112" y2="130"/>
+                <line class="v-corrugation" x1="132" y1="70" x2="132" y2="130"/>
+                <line class="v-corrugation" x1="152" y1="70" x2="152" y2="130"/>
+              </svg>
+              <svg class="v-layer v-layer-highlight" viewBox="0 0 240 160">
+                <rect class="v-accent" x="32" y="118" width="140" height="8"/>
+                <line class="v-door-seam" x1="102" y1="70" x2="102" y2="130"/>
+                <rect class="v-hub" x="94" y="94" width="4" height="12" rx="1"/>
+                <rect class="v-hub" x="106" y="94" width="4" height="12" rx="1"/>
+                <text class="v-label" x="62" y="100">ASF</text>
+              </svg>
+            </div>
+          </div>
+          <h3>Warehousing &amp; Customs</h3>
+          <p>Secure warehousing plus import/export customs clearance in-house.</p>
+          <a class="card-link" href="/services.html#customs-warehousing">Warehousing &amp; customs
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="core-services">
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow">What We Do</span>
@@ -158,8 +298,31 @@
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="why-us">
     <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>Built for Reliable, Fast Freight</h2>
+        <p>A snapshot of the range and coverage behind every shipment we handle.</p>
+      </div>
+      <div class="stats-counters reveal">
+        <div class="stat-counter">
+          <strong><span class="counter" data-count="4">0</span></strong>
+          <span>Transport Modes</span>
+        </div>
+        <div class="stat-counter">
+          <strong><span class="counter" data-count="12">0</span></strong>
+          <span>Specialized Services</span>
+        </div>
+        <div class="stat-counter">
+          <strong><span class="counter" data-count="6">0</span></strong>
+          <span>Days a Week Open</span>
+        </div>
+        <div class="stat-counter">
+          <strong><span class="counter" data-count="100" data-suffix="%">0</span></strong>
+          <span>In-House Customs Handling</span>
+        </div>
+      </div>
       <div class="trust-strip reveal">
         <div class="trust-item">
           <div class="icon-badge" style="margin:0 auto 12px;">
@@ -193,9 +356,14 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="get-started">
     <div class="container">
       <div class="cta-band reveal">
+        <div class="route-motif" aria-hidden="true">
+          <span class="route-point route-point-start"></span>
+          <svg class="route-line" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M10 10 H390"/></svg>
+          <span class="route-point route-point-end"></span>
+        </div>
         <div>
           <h2>Ready to move your cargo?</h2>
           <p>Speak with our team about sea, air, or combined freight — Monday to Saturday, 8:00 AM–5:00 PM.</p>
