@@ -3,7 +3,7 @@
 // stale-while-revalidate for the shell, network-first (falling back to
 // cache) for navigations.
 
-const CACHE_VERSION = "asf-cache-v2";
+const CACHE_VERSION = "asf-cache-v6";
 
 const APP_SHELL = [
   "/index.html",
@@ -20,6 +20,13 @@ const APP_SHELL = [
   "/icons/logo-apple-touch.png",
   "/icons/logo-favicon-32.png",
   "/icons/logo-favicon-16.png",
+  "/images/hero-bg.webp",
+  "/images/card-sea.webp",
+  "/images/card-air.webp",
+  "/images/card-truck.webp",
+  "/images/card-warehouse.webp",
+  "/images/card-landair.webp",
+  "/images/why-choose-shape.webp",
 ];
 
 self.addEventListener("install", (event) => {

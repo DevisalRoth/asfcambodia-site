@@ -94,6 +94,10 @@ button {
   margin-bottom: 40px;
 }
 
+.section-header.text-center {
+  margin-inline: auto;
+}
+
 .section-header .eyebrow {
   display: inline-block;
   color: var(--color-primary);
@@ -348,7 +352,9 @@ body.nav-open {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background:
+    linear-gradient(135deg, rgba(10, 71, 201, 0.90) 0%, rgba(7, 53, 146, 0.94) 100%),
+    url("/images/hero-bg.webp") center / cover no-repeat;
   color: var(--color-white);
   overflow: hidden;
 }
@@ -400,39 +406,115 @@ body.nav-open {
   height: 100%;
 }
 
-.decor-icon.decor-plane {
-  top: 14%;
-  right: 8%;
-  width: 64px;
-  height: 64px;
-  animation-duration: 11s;
+/* Dot-pattern texture: adds photographic density to the flat gradient hero */
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7) 40%, transparent 85%);
 }
 
+.decor-plane-track {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.decor-plane-track .decor-plane {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  color: rgba(255, 255, 255, 0.24);
+  animation: decor-fly 15s linear infinite;
+}
+
+@keyframes decor-fly {
+  0% { transform: translate(-10vw, 10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(105vw, -50px); opacity: 0; }
+}
+
+/* Positioning wrappers: hold JS-driven parallax (inline transform) so it
+   never fights the idle-float CSS animation on the inner element — a CSS
+   animation always overrides an inline transform on the same property. */
+.decor-ship-wrap,
+.decor-box-wrap,
+.decor-box-2-wrap,
+.decor-crane-wrap,
+.decor-containers-wrap {
+  position: absolute;
+}
+
+.decor-ship-wrap { bottom: 10%; left: 6%; width: 100px; height: 100px; }
+.decor-box-wrap { top: 55%; right: 20%; width: 40px; height: 40px; }
+.decor-box-2-wrap { top: 20%; left: 30%; width: 30px; height: 30px; }
+.decor-crane-wrap { bottom: 6%; right: 10%; width: 70px; height: 122px; }
+.decor-containers-wrap { bottom: 8%; left: 16%; width: 130px; height: 74px; }
+
 .decor-icon.decor-ship {
-  bottom: 10%;
-  left: 6%;
-  width: 76px;
-  height: 76px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   animation-duration: 13s;
   animation-delay: -4s;
 }
 
+.decor-crane {
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.20);
+  animation: decor-float 14s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.decor-crane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.decor-containers {
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.18);
+  animation: decor-float 12s ease-in-out infinite;
+  animation-delay: -7s;
+}
+
+.decor-containers svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .decor-icon.decor-box {
-  top: 55%;
-  right: 20%;
-  width: 40px;
-  height: 40px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   animation-duration: 8s;
   animation-delay: -2s;
 }
 
 .decor-icon.decor-box-2 {
-  top: 20%;
-  left: 30%;
-  width: 30px;
-  height: 30px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   animation-duration: 9s;
   animation-delay: -6s;
+}
+
+.hero-globe {
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  width: 480px;
+  height: 480px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.10);
 }
 
 @keyframes decor-float {
@@ -595,6 +677,72 @@ body.nav-open {
   margin-bottom: 0;
 }
 
+/* Vivid variant: bolder, photo-card-style treatment for the homepage
+   Core Services grid — alternating gradients + a dot-texture overlay
+   stand in for photography while keeping brand colors. */
+.card-vivid {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-white);
+  border: none;
+}
+
+.card-vivid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.card-vivid > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card-vivid:nth-child(odd) {
+  background:
+    linear-gradient(0deg, rgba(4, 15, 40, 0.55), rgba(4, 15, 40, 0.55)),
+    radial-gradient(circle at 88% 12%, rgba(240, 165, 45, 0.35), transparent 55%),
+    linear-gradient(150deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+}
+
+.card-vivid:nth-child(even) {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(10, 71, 201, 0.5), transparent 55%),
+    linear-gradient(150deg, var(--color-ink) 0%, #0d1b33 100%);
+}
+
+.card-vivid:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-vivid .icon-badge {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+}
+
+.card-vivid .icon-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.card-vivid:hover .icon-badge {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.card-vivid h3 {
+  color: var(--color-white);
+}
+
+.card-vivid p {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
 .card-link {
   display: inline-flex;
   align-items: center;
@@ -652,6 +800,191 @@ body.nav-open {
 .trust-strip .trust-item span {
   color: var(--color-ink-soft);
   font-size: 0.9rem;
+}
+
+/* ---------- Process steps ---------- */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.process-grid::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 12%;
+  right: 12%;
+  height: 0;
+  border-top: 2px dashed var(--color-border);
+  z-index: 0;
+}
+
+.process-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.process-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.process-step h3 {
+  font-size: 1.05rem;
+  margin: 0 0 8px;
+}
+
+.process-step p {
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* ---------- Dark band (Why Choose Us) ---------- */
+.section-dark {
+  position: relative;
+  padding: 64px 0;
+  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-ink) 100%);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.section-dark-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-dark-decor .decor-route {
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 6 12;
+  animation: decor-flow 22s linear infinite;
+}
+
+.why-choose-shape-wrap {
+  position: absolute;
+  top: 12%;
+  right: 6%;
+  width: 190px;
+}
+
+.why-choose-shape {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.35));
+  animation: decor-float 11s ease-in-out infinite;
+}
+
+.section-dark > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-dark .section-header .eyebrow {
+  color: var(--color-accent);
+}
+
+.section-dark .section-header h2 {
+  color: var(--color-white);
+}
+
+.section-dark .section-header p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.section-dark .icon-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-accent);
+}
+
+.section-dark .trust-strip .trust-item strong {
+  color: var(--color-white);
+}
+
+.section-dark .trust-strip .trust-item span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- FAQ accordion ---------- */
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.faq-question:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  transition: transform var(--transition-base);
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.is-open .faq-answer {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.faq-answer > p {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--color-ink-soft);
 }
 
 /* ---------- Page hero (interior pages) ---------- */
@@ -736,6 +1069,25 @@ body.nav-open {
 }
 
 /* ---------- Services page ---------- */
+.services-group-header {
+  margin-bottom: 24px;
+}
+
+.services-group-header .eyebrow {
+  display: inline-block;
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.services-group-header h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin: 0;
+}
+
 .service-detail {
   display: flex;
   gap: 18px;
@@ -764,6 +1116,21 @@ body.nav-open {
 .gallery-panel:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
+}
+
+/* Photo variant: real photography (see CREDITS.md) instead of the flat
+   gradient, with a bottom-weighted scrim so the overlaid text stays legible. */
+.gallery-panel--photo {
+  background-image:
+    linear-gradient(180deg, rgba(10, 20, 40, 0.10) 0%, rgba(7, 20, 45, 0.82) 100%),
+    var(--panel-photo);
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), background-size 600ms ease;
+}
+
+.gallery-panel--photo:hover {
+  background-size: 114% auto;
 }
 
 .gallery-panel::before {
@@ -1037,6 +1404,271 @@ html.js-reveal .reveal.reveal-visible {
 }
 
 /* ==========================================================================
+   Animated redesign — vehicle showcase, scrollspy, parallax
+   ========================================================================== */
+
+/* ---------- Vehicle showcase ("How We Move Your Cargo") ---------- */
+.vehicle-route {
+  position: relative;
+  height: 36px;
+  margin: -4px 0 12px;
+}
+
+.vehicle-route-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.vehicle-route-path {
+  fill: none;
+  stroke: var(--color-primary-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.vehicle-route-path.is-drawing {
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.vehicle-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+
+.vehicle-link {
+  display: block;
+  color: inherit;
+}
+
+.vehicle-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.vehicle-stage {
+  position: relative;
+  height: 92px;
+  perspective: 900px;
+  margin-bottom: 14px;
+}
+
+.vehicle-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 62%;
+  height: 12px;
+  background: radial-gradient(ellipse, rgba(16, 30, 70, 0.16) 0%, transparent 72%);
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+/* Entrance layer: direction-of-travel animation, triggered by .vehicle-card.is-visible */
+.vehicle-3d {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vehicle-3d[data-vehicle="truck"] { transform: translateX(-46px) scale(0.92); }
+.vehicle-3d[data-vehicle="plane"] { transform: translate(40px, -30px) rotate(-8deg) scale(0.92); }
+.vehicle-3d[data-vehicle="ship"] { transform: translateX(-40px) rotate(-3deg) scale(0.92); }
+.vehicle-3d[data-vehicle="container"] { transform: translateY(-36px) rotateX(20deg) scale(0.92); }
+
+.vehicle-card.is-visible .vehicle-3d {
+  opacity: 1;
+  transform: translate(0, 0) rotate(0deg) scale(1);
+}
+
+.vehicle-card:nth-child(1) .vehicle-3d { transition-delay: 0ms; }
+.vehicle-card:nth-child(2) .vehicle-3d { transition-delay: 90ms; }
+.vehicle-card:nth-child(3) .vehicle-3d { transition-delay: 180ms; }
+.vehicle-card:nth-child(4) .vehicle-3d { transition-delay: 270ms; }
+
+/* Idle layer: continuous gentle float, independent of entrance/tilt */
+.vehicle-float {
+  display: flex;
+  animation: vehicle-idle-float 4.5s ease-in-out infinite;
+}
+
+@keyframes vehicle-idle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Tilt layer: JS sets --tilt-x/--tilt-y on .vehicle-stage from pointer position */
+.vehicle-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--color-primary);
+  filter: drop-shadow(0 10px 14px rgba(16, 30, 70, 0.18));
+  transition: transform 200ms ease;
+  transform: rotateY(var(--tilt-y, 0deg)) rotateX(var(--tilt-x, 0deg));
+}
+
+/* ---------- Scrollspy nav ---------- */
+.scrollspy {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 10px 20px;
+  background: rgba(246, 248, 252, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.scrollspy::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollspy-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  transform: translate(var(--pill-x, 0px), -50%);
+  width: var(--pill-w, 0px);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.scrollspy-link {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.scrollspy-link.is-active {
+  color: var(--color-primary);
+}
+
+.scrollspy-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Desktop: collapses to a slim dot-rail in the viewport margin so it never
+   overlaps page content; each dot reveals its label as a tooltip on
+   hover/focus rather than reserving horizontal space for text. */
+@media (min-width: 1024px) {
+  .scrollspy {
+    position: fixed;
+    top: 50%;
+    right: 14px;
+    left: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .scrollspy-indicator {
+    left: 50%;
+    top: 0;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    transform: translate(-50%, var(--pill-y, 0px));
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scrollspy-link {
+    position: relative;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color-border);
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .scrollspy-link.is-active {
+    background: transparent;
+  }
+
+  .scrollspy-link::after {
+    content: attr(data-label);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .scrollspy-link:hover::after,
+  .scrollspy-link:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .scrollspy-link:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+/* ---------- Hero parallax ---------- */
+[data-parallax] {
+  transition: transform 60ms linear;
+}
+
+/* ---------- Staggered reveal (extends the existing .reveal system) ---------- */
+.reveal[data-reveal-stagger] {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ==========================================================================
    Breakpoints
    ========================================================================== */
 
@@ -1096,6 +1728,25 @@ html.js-reveal .reveal.reveal-visible {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .vehicle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+
+  .process-grid::before {
+    display: none;
+  }
+
+  .hero-globe {
+    width: 340px;
+    height: 340px;
+    right: -100px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1127,6 +1778,30 @@ html.js-reveal .reveal.reveal-visible {
 
   .hero-stats {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-route {
+    display: none;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-globe,
+  .decor-crane-wrap,
+  .decor-containers-wrap,
+  .why-choose-shape-wrap {
+    display: none;
+  }
+
+  .faq-question {
+    padding: 16px;
+    font-size: 0.95rem;
   }
 }
 
@@ -1174,5 +1849,26 @@ html.js-reveal .reveal.reveal-visible {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* Decorative motion collapses to a plain fade-in; no float, tilt, parallax, or drive/fly/sail-in offsets. */
+  .vehicle-3d,
+  .vehicle-3d[data-vehicle="truck"],
+  .vehicle-3d[data-vehicle="plane"],
+  .vehicle-3d[data-vehicle="ship"],
+  .vehicle-3d[data-vehicle="container"] {
+    transform: none;
+  }
+
+  .vehicle-icon {
+    transform: none;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  .vehicle-route-path {
+    stroke-dashoffset: 0 !important;
   }
 }

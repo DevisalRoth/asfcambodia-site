@@ -41,25 +41,76 @@
   </div>
 </header>
 
+<nav class="scrollspy" aria-label="Page sections" data-scrollspy>
+  <span class="scrollspy-indicator" aria-hidden="true"></span>
+  <a class="scrollspy-link" href="#hero" data-scrollspy-link data-label="Overview">Overview</a>
+  <a class="scrollspy-link" href="#services" data-scrollspy-link data-label="Services">Services</a>
+  <a class="scrollspy-link" href="#how-we-move" data-scrollspy-link data-label="Cargo Journey">Cargo Journey</a>
+  <a class="scrollspy-link" href="#process" data-scrollspy-link data-label="Process">Process</a>
+  <a class="scrollspy-link" href="#why-us" data-scrollspy-link data-label="Why Us">Why Us</a>
+  <a class="scrollspy-link" href="#gallery-preview" data-scrollspy-link data-label="Gallery">Gallery</a>
+  <a class="scrollspy-link" href="#faq" data-scrollspy-link data-label="FAQ">FAQ</a>
+  <a class="scrollspy-link" href="#get-quote" data-scrollspy-link data-label="Get a Quote">Get a Quote</a>
+</nav>
+
 <main id="main">
 
-  <section class="hero">
-    <div class="hero-decor" aria-hidden="true">
+  <section class="hero" id="hero">
+    <div class="hero-decor" aria-hidden="true" data-parallax-group>
+      <div class="hero-texture"></div>
       <svg viewBox="0 0 1200 500" preserveAspectRatio="none" style="width:100%;height:100%;">
         <path class="decor-route" d="M -50 380 C 250 280, 450 420, 700 260 S 1150 120, 1300 180" />
       </svg>
-      <div class="decor-icon decor-plane">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+
+      <div class="decor-crane-wrap" data-parallax="0.06">
+        <div class="decor-crane">
+          <svg viewBox="0 0 80 140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="14" y1="140" x2="14" y2="14"/>
+            <line x1="14" y1="14" x2="74" y2="30"/>
+            <line x1="14" y1="26" x2="40" y2="18"/>
+            <line x1="60" y1="26" x2="60" y2="52"/>
+            <line x1="2" y1="140" x2="26" y2="140"/>
+          </svg>
+        </div>
       </div>
-      <div class="decor-icon decor-ship">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20l1.2-6.5a2 2 0 0 1 1.9-1.5h9.8a2 2 0 0 1 1.9 1.5L20 20"/><path d="M12 3v7"/><path d="M8 6h8l-1 4H9z"/></svg>
+
+      <div class="decor-containers-wrap" data-parallax="0.09">
+        <div class="decor-containers">
+          <svg viewBox="0 0 160 90" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="4" y="46" width="60" height="34" rx="2"/>
+            <rect x="68" y="46" width="60" height="34" rx="2"/>
+            <rect x="20" y="10" width="60" height="34" rx="2"/>
+          </svg>
+        </div>
       </div>
-      <div class="decor-icon decor-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+
+      <div class="decor-plane-track">
+        <div class="decor-icon decor-plane">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
       </div>
-      <div class="decor-icon decor-box-2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+
+      <div class="decor-ship-wrap" data-parallax="0.08">
+        <div class="decor-icon decor-ship">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20l1.2-6.5a2 2 0 0 1 1.9-1.5h9.8a2 2 0 0 1 1.9 1.5L20 20"/><path d="M12 3v7"/><path d="M8 6h8l-1 4H9z"/></svg>
+        </div>
       </div>
+      <div class="decor-box-wrap" data-parallax="0.15">
+        <div class="decor-icon decor-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+        </div>
+      </div>
+      <div class="decor-box-2-wrap" data-parallax="0.10">
+        <div class="decor-icon decor-box-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+        </div>
+      </div>
+      <svg class="hero-globe" viewBox="0 0 400 400" data-parallax="0.05" aria-hidden="true">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <ellipse cx="200" cy="200" rx="170" ry="60" fill="none" stroke="currentColor" stroke-width="1"/>
+        <ellipse cx="200" cy="200" rx="90" ry="170" fill="none" stroke="currentColor" stroke-width="1"/>
+        <line x1="30" y1="200" x2="370" y2="200" stroke="currentColor" stroke-width="1"/>
+      </svg>
     </div>
     <div class="container hero-inner">
       <div>
@@ -99,7 +150,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="services">
     <div class="container">
       <div class="section-header reveal">
         <span class="eyebrow">What We Do</span>
@@ -107,42 +158,42 @@
         <p>A wide range of freight and logistics services backed by experienced, professional staff who handle every shipment with accuracy.</p>
       </div>
       <div class="grid grid-3">
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20l1.2-6.5a2 2 0 0 1 1.9-1.5h9.8a2 2 0 0 1 1.9 1.5L20 20"/><path d="M12 3v7"/><path d="M8 6h8l-1 4H9z"/></svg>
           </div>
           <h3>Sea Freight Forwarding</h3>
           <p>NVOCC / sea freight forwarding for full and part container loads, backed by an experienced operations team.</p>
         </div>
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </div>
           <h3>Air Freight Forwarding</h3>
           <p>Fast, reliable air freight forwarding for time-sensitive cargo, including air-air combined freight options.</p>
         </div>
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
           </div>
           <h3>Customs Clearance</h3>
           <p>Import and export customs clearance handled by knowledgeable staff who keep shipments moving.</p>
         </div>
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
           </div>
           <h3>Cargo Warehousing</h3>
           <p>Secure cargo warehousing and inland logistics support as part of an end-to-end supply chain solution.</p>
         </div>
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
           </div>
           <h3>Door to Door Delivery</h3>
           <p>Door to door delivery on a DDP/DDU or Ex Works basis, from pick-up of raw materials to final delivery.</p>
         </div>
-        <div class="card reveal">
+        <div class="card card-vivid reveal">
           <div class="icon-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           </div>
@@ -158,8 +209,143 @@
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section" id="how-we-move">
     <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">How We Move Your Cargo</span>
+        <h2>One Team, Every Mode of Transport</h2>
+        <p>From the warehouse floor to the final mile, each mode of transport is handled by the same experienced team — tap a mode to see the service behind it.</p>
+      </div>
+
+      <div class="vehicle-route" aria-hidden="true">
+        <svg class="vehicle-route-svg" viewBox="0 0 1200 60" preserveAspectRatio="none" data-route>
+          <path class="vehicle-route-path" d="M 20 30 C 300 -10, 500 70, 780 30 S 1100 -10, 1180 30" />
+        </svg>
+      </div>
+
+      <div class="vehicle-grid">
+        <div class="vehicle-card reveal">
+          <a class="vehicle-link" href="/services.html#inland-transport">
+            <span class="vehicle-stage" aria-hidden="true">
+              <span class="vehicle-shadow"></span>
+              <span class="vehicle-3d" data-vehicle="truck">
+                <span class="vehicle-float">
+                  <svg class="vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </span>
+              </span>
+            </span>
+            <h3>Inland &amp; Local Transportation</h3>
+            <p>Inland bonded and local trucking that connects ports, warehouses, and final delivery points.</p>
+            <span class="card-link">View service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="vehicle-card reveal">
+          <a class="vehicle-link" href="/services.html#air-freight">
+            <span class="vehicle-stage" aria-hidden="true">
+              <span class="vehicle-shadow"></span>
+              <span class="vehicle-3d" data-vehicle="plane">
+                <span class="vehicle-float">
+                  <svg class="vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </span>
+              </span>
+            </span>
+            <h3>Air Freight Forwarding</h3>
+            <p>Fast air freight forwarding for time-sensitive and high-value cargo moving in or out of Cambodia.</p>
+            <span class="card-link">View service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="vehicle-card reveal">
+          <a class="vehicle-link" href="/services.html#sea-freight">
+            <span class="vehicle-stage" aria-hidden="true">
+              <span class="vehicle-shadow"></span>
+              <span class="vehicle-3d" data-vehicle="ship">
+                <span class="vehicle-float">
+                  <svg class="vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20l1.2-6.5a2 2 0 0 1 1.9-1.5h9.8a2 2 0 0 1 1.9 1.5L20 20"/><path d="M12 3v7"/><path d="M8 6h8l-1 4H9z"/></svg>
+                </span>
+              </span>
+            </span>
+            <h3>Sea Freight Forwarding</h3>
+            <p>NVOCC / sea freight forwarding for full and part container loads, backed by an experienced team.</p>
+            <span class="card-link">View service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="vehicle-card reveal">
+          <a class="vehicle-link" href="/services.html#warehousing-customs">
+            <span class="vehicle-stage" aria-hidden="true">
+              <span class="vehicle-shadow"></span>
+              <span class="vehicle-3d" data-vehicle="container">
+                <span class="vehicle-float">
+                  <svg class="vehicle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+                </span>
+              </span>
+            </span>
+            <h3>Warehousing &amp; Customs Clearance</h3>
+            <p>Secure cargo warehousing plus import/export customs clearance handled entirely in-house.</p>
+            <span class="card-link">View service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-header reveal text-center">
+        <span class="eyebrow">Working Process</span>
+        <h2>How We Deliver Your Cargo</h2>
+        <p>A straightforward process from first enquiry to final delivery, handled by one team throughout.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="process-badge">01</div>
+          <h3>Request a Quote</h3>
+          <p>Share your cargo details, origin, and destination — we respond with a tailored freight plan.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-badge">02</div>
+          <h3>Booking &amp; Documentation</h3>
+          <p>We confirm space with carriers and prepare the commercial invoice, packing list, and shipping documents.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-badge">03</div>
+          <h3>Customs &amp; Transit</h3>
+          <p>Import and export customs clearance handled in-house, with your shipment tracked from origin to transit.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-badge">04</div>
+          <h3>Final-Mile Delivery</h3>
+          <p>Door to door delivery on a DDP/DDU or Ex Works basis, through to arrival at your doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="why-us">
+    <div class="section-dark-decor" aria-hidden="true">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="width:100%;height:100%;">
+        <path class="decor-route" d="M -50 220 C 250 120, 450 260 700 140 S 1150 60, 1300 120" />
+      </svg>
+      <div class="why-choose-shape-wrap" data-parallax="0.06">
+        <img class="why-choose-shape" src="/images/why-choose-shape.webp" alt="" width="286" height="270" loading="lazy">
+      </div>
+    </div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>Built On Trust, Backed By Experience</h2>
+        <p>Every shipment is handled by the same experienced, client-centered team from quote to delivery.</p>
+      </div>
       <div class="trust-strip reveal">
         <div class="trust-item">
           <div class="icon-badge" style="margin:0 auto 12px;">
@@ -193,7 +379,111 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="gallery-preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Our Operations</span>
+        <h2>See How We Work</h2>
+        <p>A look at the categories of work we handle across land, sea, and air.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="gallery-panel gallery-panel--photo reveal" style="--panel-photo:url('/images/card-sea.webp')">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20l1.2-6.5a2 2 0 0 1 1.9-1.5h9.8a2 2 0 0 1 1.9 1.5L20 20"/><path d="M12 3v7"/><path d="M8 6h8l-1 4H9z"/></svg>
+          </div>
+          <div>
+            <h3>Sea Freight</h3>
+            <span>Ocean cargo &amp; container shipping</span>
+          </div>
+        </div>
+        <div class="gallery-panel gallery-panel--photo reveal" style="--panel-photo:url('/images/card-air.webp')">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <div>
+            <h3>Air Freight</h3>
+            <span>Fast, time-sensitive cargo</span>
+          </div>
+        </div>
+        <div class="gallery-panel gallery-panel--photo reveal" style="--panel-photo:url('/images/card-truck.webp')">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <h3>Trucking</h3>
+            <span>Inland and local transportation</span>
+          </div>
+        </div>
+        <div class="gallery-panel gallery-panel--photo reveal" style="--panel-photo:url('/images/card-warehouse.webp')">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+          </div>
+          <div>
+            <h3>Warehousing</h3>
+            <span>Secure storage &amp; distribution</span>
+          </div>
+        </div>
+      </div>
+      <p class="text-tiny text-center reveal" style="margin-top:14px; color:var(--color-ink-soft); font-size:0.8rem;">
+        Photography: client-provided &amp; Wikimedia Commons (CBP/DHS, Goterrestrial) — see <a href="/CREDITS.md">credits</a>.
+      </p>
+      <p class="text-center reveal" style="margin-top:14px;">
+        <a class="card-link" href="/gallery.html">View full gallery
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header reveal text-center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Answers to the questions we hear most often about freight forwarding and customs.</p>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+            What documents do I need for customs clearance?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+            <p>Typically a commercial invoice, packing list, and bill of lading or airway bill. Our team will confirm anything additional needed for your specific cargo and destination.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+            What's the difference between DDP and DDU delivery?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+            <p>DDP (Delivered Duty Paid) means we handle import duties and taxes on your behalf. DDU (Delivered Duty Unpaid) means the receiver settles those charges locally on arrival.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+            Can you handle both full-container and consolidated sea shipments?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+            <p>Yes — full container load (FCL) and less-than-container-load (LCL) sea shipments, including export and import LCL consolidation and buyers consolidation.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+            How do I get a freight quote?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+            <p>Call 023 900 367, email info@asfcambodia.com, or use the quote form on our <a href="/contact.html#contact-form">Contact page</a> with your cargo details, origin, and destination.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get-quote">
     <div class="container">
       <div class="cta-band reveal">
         <div>
